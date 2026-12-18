@@ -26,6 +26,7 @@ import (
 	"github.com/use-assay/assay/internal/sacadmin"
 	"github.com/use-assay/assay/internal/sep1"
 	"github.com/use-assay/assay/internal/stellarexpert"
+	"github.com/use-assay/assay/internal/version"
 )
 
 // DefaultFetchTimeout is the maximum duration allocated to any single source fetch.
@@ -809,6 +810,9 @@ func (s *Scanner) ScanWithSubject(ctx context.Context, a mechanics.Asset) (*mech
 func bindScanner(rep *mechanics.Report, err error) (*mechanics.Report, error) {
 	if rep != nil {
 		rep.ScannerBound = true
+		// The build that produced the report, outside the evidence preimage
+		// so hashes stay stable (#764).
+		rep.ScannerVersion = version.Report()
 	}
 	return rep, err
 }

@@ -173,7 +173,7 @@ func TestScheduledObservationRecordsStateAndStops(t *testing.T) {
 	go func() {
 		defer close(done)
 		runScheduledObservation(ctx, slog.New(slog.NewTextHandler(io.Discard, nil)),
-			scanner, nil, assets, 6*time.Hour, state)
+			scanner, &api.Server{Scheduler: state}, assets, 6*time.Hour)
 	}()
 
 	// The initial round runs immediately; wait until a success is recorded.
@@ -217,7 +217,7 @@ func TestScheduledObservationRecordsFailure(t *testing.T) {
 	go func() {
 		defer close(done)
 		runScheduledObservation(ctx, slog.New(slog.NewTextHandler(io.Discard, nil)),
-			scanner, nil, assets, 6*time.Hour, state)
+			scanner, &api.Server{Scheduler: state}, assets, 6*time.Hour)
 	}()
 
 	deadline := time.Now().Add(2 * time.Second)

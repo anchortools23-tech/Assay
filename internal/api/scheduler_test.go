@@ -163,7 +163,7 @@ func TestSchedulerAgeGrowsAfterSchedulerStops(t *testing.T) {
 func TestSchedulerNotConfiguredByDefault(t *testing.T) {
 	start := time.Date(2026, 12, 18, 12, 0, 0, 0, time.UTC)
 	clk := &schedulerClock{now: start}
-	srv, h := newSchedulerServer(t, clk, time.Hour)
+	srv, _ := newSchedulerServer(t, clk, time.Hour)
 	srv.Scheduler = nil
 	srv.Health.Scheduler = nil
 	// Rebuild with default (unconfigured) scheduler state.
@@ -172,7 +172,7 @@ func TestSchedulerNotConfiguredByDefault(t *testing.T) {
 	srv2.Scanner.Expert.BaseURL = srv.Scanner.Expert.BaseURL
 	srv2.Health = api.NewHealthProber(srv2)
 	srv2.Health.Now = clk.Now
-	h = srv2.Handler()
+	h := srv2.Handler()
 
 	rec := httptest.NewRecorder()
 	h.ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/readyz", nil))
